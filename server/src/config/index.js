@@ -18,6 +18,7 @@ export function loadConfig(env = process.env) {
       safeBrowsing: env.GOOGLE_SAFE_BROWSING_API_KEY || '',
       virusTotal: env.VIRUSTOTAL_API_KEY || '',
       urlhaus: env.URLHAUS_AUTH_KEY || '',
+      gemini: env.GEMINI_API_KEY || '',
     },
   };
 }
