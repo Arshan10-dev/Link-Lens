@@ -5,7 +5,7 @@ import { validate, limiter } from '../middleware/common.js';
 import { investigateUrl, investigateDomain } from '../services/investigate.js';
 import { analyzeEmail, MAX_EMAIL_BYTES } from '../services/emailAnalyzer.js';
 import { UrlInputError } from '../services/urlAnalyzer.js';
-import { generateAiExplanation } from '../services/aiExplanation.js';
+import { generateAiExplanation } from 'server/src/services/aiExplaination.js';
 
 const idRe = /^[a-f0-9]{24}$/;
 
