@@ -1,0 +1,13 @@
+{
+  "name": "linklens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LinkLens: phishing and scam investigation platform with a spatial UI",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "build": "npm --prefix client run build"
+  }
+}

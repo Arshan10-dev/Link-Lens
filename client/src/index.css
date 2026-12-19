@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, [data-theme='dark'] {
+  --bg: 13 14 18; --surface: 24 26 35; --raised: 34 37 50; --ink: 236 238 246; --muted: 148 154 176;
+  --accent: 124 131 255; --violet: 167 139 250; --cyan: 92 214 232; --ok: 82 199 160; --warn: 240 179 90; --danger: 242 103 123;
+  --edge: 255 255 255; --shadow: 0 0 0; color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: 235 238 246; --surface: 255 255 255; --raised: 245 247 252; --ink: 22 24 36; --muted: 88 95 120;
+  --accent: 79 70 229; --violet: 124 58 237; --cyan: 8 126 160; --ok: 4 120 87; --warn: 161 82 8; --danger: 200 30 60;
+  --edge: 20 24 50; --shadow: 40 50 90; color-scheme: light;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-ink antialiased; overflow-x: hidden; min-height: 100dvh; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: rgb(var(--accent) / 0.35); }
+  input, textarea, select { @apply min-h-11 rounded-xl border bg-raised/70 px-3.5 text-[15px] text-ink placeholder:text-muted/70 md:min-h-10; border-color: rgb(var(--edge) / 0.1); }
+  textarea { @apply py-2.5; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid rgb(var(--cyan)); outline-offset: 1px; }
+  label { @apply text-sm font-medium; }
+}
+
+@layer components {
+  .panel { @apply relative rounded-3xl border bg-surface/75 shadow-float backdrop-blur-md; border-color: rgb(var(--edge) / 0.07); }
+  .panel-quiet { @apply rounded-2xl border bg-raised/50; border-color: rgb(var(--edge) / 0.06); }
+  .panel-raised { @apply shadow-lift; }
+  .hairline { border-color: rgb(var(--edge) / 0.08); }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 md:min-h-10; }
+  .btn-primary { @apply bg-accent text-white shadow-[0_8px_24px_-8px_rgb(var(--accent)/0.7)] hover:brightness-110 active:scale-[0.98]; }
+  .btn-ghost { @apply hover:bg-white/5 active:scale-[0.98]; border: 1px solid rgb(var(--edge) / 0.1); }
+  .btn-danger { @apply border border-danger/40 text-danger hover:bg-danger/10; }
+  .icon-btn { @apply inline-flex h-11 w-11 items-center justify-center rounded-xl text-muted transition hover:bg-white/5 hover:text-ink md:h-10 md:w-10; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .mono { @apply font-mono text-[13px]; }
+  .floor { position: fixed; inset: auto 0 0 0; height: 55vh; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgb(var(--edge) / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--edge) / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px; transform: perspective(520px) rotateX(64deg); transform-origin: bottom;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 100%, #000 10%, transparent 70%); }
+}
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(var(--cyan) / 0.45); } 100% { box-shadow: 0 0 0 14px rgb(var(--cyan) / 0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.analyzing-ring { animation: pulse-ring 1.5s ease-out infinite; }
+.spin { animation: spin 0.9s linear infinite; }
+
+.react-flow__attribution { background: transparent !important; opacity: 0.5; font-size: 10px; }
+.react-flow__edge-path { stroke-linecap: round; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.edge-flow { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+[data-motion='reduce'] *, [data-motion='reduce'] *::before, [data-motion='reduce'] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; color: #000; background: #fff; }
+}
