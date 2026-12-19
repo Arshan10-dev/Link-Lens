@@ -73,6 +73,11 @@ export function systemRoutes({ cfg, repo }) {
       { id: 'safeBrowsing', label: 'Google Safe Browsing', configured: Boolean(cfg.keys.safeBrowsing) },
       { id: 'virusTotal', label: 'VirusTotal', configured: Boolean(cfg.keys.virusTotal) },
       { id: 'urlhaus', label: 'URLhaus', configured: Boolean(cfg.keys.urlhaus) },
+      {
+  id: 'gemini',
+  label: 'Gemini AI',
+  configured: Boolean(cfg.keys.gemini)
+},
     ],
   }));
   return r;
